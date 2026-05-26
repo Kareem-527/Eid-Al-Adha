@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عيد الأضحى المبارك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       PARTICLE CANVAS (Global Background Layer)
+  ══════════════════════════════════════════ -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ══════════════════════════════════════════
+       INTRO SCREEN
+  ══════════════════════════════════════════ -->
+  <section id="intro-screen">
+    <div class="intro-bg-glow"></div>
+    <div class="intro-stars" id="introStars"></div>
+
+    <!-- Crescent Moon -->
+    <div class="intro-moon-wrap">
+      <div class="intro-moon">
+        <div class="intro-moon-inner"></div>
+        <div class="moon-halo"></div>
+        <div class="moon-halo halo-2"></div>
+      </div>
+    </div>
+
+    <!-- Islamic geometric ornament top -->
+    <div class="ornament ornament-top">
+      <svg viewBox="0 0 200 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="20" x2="200" y2="20" stroke="#D4AF37" stroke-width="0.5" stroke-dasharray="4 6"/>
+        <polygon points="100,2 106,14 120,14 110,22 114,36 100,28 86,36 90,22 80,14 94,14" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+        <circle cx="100" cy="20" r="4" fill="#D4AF37" fill-opacity="0.3" stroke="#D4AF37" stroke-width="0.5"/>
+      </svg>
+    </div>
+
+    <div class="intro-content">
+      <p class="intro-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <h1 class="intro-title">عيد الأضحى المبارك</h1>
+      <div class="intro-divider">
+        <span></span><svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 14,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 10,9" fill="#D4AF37"/></svg><span></span>
+      </div>
+      <p class="intro-sub">تقبَّل الله منا ومنكم صالح الأعمال</p>
+      <button id="startBtn" class="intro-btn">
+        <span>ابدأ الرحلة</span>
+        <svg class="btn-star" width="18" height="18" viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9" fill="#050816"/></svg>
+      </button>
+    </div>
+
+    <!-- Ornament bottom -->
+    <div class="ornament ornament-bottom">
+      <svg viewBox="0 0 200 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="20" x2="200" y2="20" stroke="#D4AF37" stroke-width="0.5" stroke-dasharray="4 6"/>
+        <polygon points="100,2 106,14 120,14 110,22 114,36 100,28 86,36 90,22 80,14 94,14" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+        <circle cx="100" cy="20" r="4" fill="#D4AF37" fill-opacity="0.3" stroke="#D4AF37" stroke-width="0.5"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       MAIN CONTENT (hidden until intro dismissed)
+  ══════════════════════════════════════════ -->
+  <main id="mainContent" class="hidden">
+
+    <!-- ── NAV ── -->
+    <nav id="navbar">
+      <div class="nav-logo">
+        <svg width="22" height="22" viewBox="0 0 40 40"><path d="M20 4 C10 4, 4 12, 6 22 C8 30, 16 36, 24 34 C14 34, 10 28, 12 20 C14 12, 22 8, 30 10 C26 6, 22 4, 20 4Z" fill="#D4AF37"/><circle cx="28" cy="8" r="3" fill="#D4AF37" opacity="0.6"/></svg>
+        <span>عيد الأضحى</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#hero">الرئيسية</a></li>
+        <li><a href="#greeting">تهنئة</a></li>
+        <li><a href="#dua-section">أدعية</a></li>
+        <li><a href="#dua-section">أدعية</a></li>
+      </ul>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section id="hero">
+      <div class="hero-sky" id="heroSky"></div>
+
+      <!-- Lanterns -->
+      <div class="lanterns-wrap">
+        <div class="lantern lantern-1"><div class="lantern-body"><div class="lantern-glow"></div></div><div class="lantern-string"></div></div>
+        <div class="lantern lantern-2"><div class="lantern-body"><div class="lantern-glow"></div></div><div class="lantern-string"></div></div>
+        <div class="lantern lantern-3"><div class="lantern-body"><div class="lantern-glow"></div></div><div class="lantern-string"></div></div>
+      </div>
+
+      <!-- Large crescent -->
+      <div class="hero-moon-wrap" id="parallaxMoon">
+        <div class="hero-moon">
+          <div class="hero-moon-mask"></div>
+          <div class="hero-moon-glow"></div>
+          <div class="hero-moon-glow glow-2"></div>
+        </div>
+      </div>
+
+      <!-- Islamic ornaments -->
+      <div class="geometric-bg">
+        <svg class="geo-svg" viewBox="0 0 500 500" opacity="0.06">
+          <polygon points="250,10 290,100 390,100 310,160 340,255 250,195 160,255 190,160 110,100 210,100" fill="none" stroke="#D4AF37" stroke-width="1"/>
+          <circle cx="250" cy="250" r="200" fill="none" stroke="#D4AF37" stroke-width="0.5"/>
+          <circle cx="250" cy="250" r="150" fill="none" stroke="#D4AF37" stroke-width="0.5"/>
+          <polygon points="250,50 450,250 250,450 50,250" fill="none" stroke="#D4AF37" stroke-width="0.5"/>
+        </svg>
+      </div>
+
+      <div class="hero-content" id="parallaxContent">
+        <p class="hero-takbeer">الله أكبر ، الله أكبر ، الله أكبر</p>
+        <h2 class="hero-heading">عيد الأضحى المبارك</h2>
+        <p class="hero-sub">أهلاً بك في ليلةٍ يملؤها النور والسلام.</p>
+        <div class="hero-divider">
+          <svg width="220" height="14" viewBox="0 0 220 14">
+            <line x1="0" y1="7" x2="88" y2="7" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="3 4"/>
+            <polygon points="110,1 113,6 119,6 115,9 116,14 110,11 104,14 105,9 101,6 107,6" fill="#D4AF37" opacity="0.7"/>
+            <line x1="132" y1="7" x2="220" y2="7" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="3 4"/>
+          </svg>
+        </div>
+        <p class="hero-verse">﴿ وَلِتُكْمِلُوا الْعِدَّةَ وَلِتُكَبِّرُوا اللَّهَ عَلَىٰ مَا هَدَاكُمْ ﴾</p>
+        <p class="hero-verse hero-verse-2">﴿ وَبَشِّرِ الْمُخْبِتِينَ ﴾</p>
+        <div class="hero-takbeer-full">
+          <span>الله أكبر كبيراً</span>
+          <span class="dot">·</span>
+          <span>والحمد لله كثيراً</span>
+          <span class="dot">·</span>
+          <span>وسبحان الله بكرةً وأصيلاً</span>
+        </div>
+        <a href="#greeting" class="hero-cta">
+          <span>اكتشف التجربة</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-scroll-hint">
+        <div class="scroll-dot"></div>
+      </div>
+    </section>
+
+    <!-- ── GREETING ── -->
+    <section id="greeting">
+      <div class="section-header">
+        <div class="section-ornament">
+          <svg viewBox="0 0 300 30" width="300" height="30">
+            <line x1="0" y1="15" x2="120" y2="15" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="3 5"/>
+            <polygon points="150,2 157,12 168,12 160,19 163,29 150,23 137,29 140,19 132,12 143,12" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+            <line x1="180" y1="15" x2="300" y2="15" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="3 5"/>
+          </svg>
+        </div>
+        <h2 class="section-title">تهنئة شخصية</h2>
+      </div>
+
+      <div class="greeting-card glass-card">
+        <div class="greeting-card-glow"></div>
+        <p class="greeting-question">ما اسمك أيها الزائر الكريم؟</p>
+        <div class="greeting-input-wrap">
+          <input type="text" id="nameInput" class="greeting-input" placeholder="أدخل اسمك هنا..." maxlength="30" autocomplete="off"/>
+          <button id="greetBtn" class="greet-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          </button>
+        </div>
+        <div id="greetingResult" class="greeting-result hidden">
+          <div class="result-stars">
+            <span>✦</span><span>✧</span><span>✦</span>
+          </div>
+          <p class="result-text" id="resultText"></p>
+          <p class="result-sub">تقبَّل الله منا ومنكم صالح الأعمال</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden ambient audio — no UI -->
+    <audio id="ambientAudio" src="audio/takbeer.mp3" loop preload="auto" style="display:none"></audio>
+
+    <!-- ── DUA SECTION ── -->
+    <section id="dua-section">
+      <div class="section-header">
+        <div class="section-ornament">
+          <svg viewBox="0 0 300 30" width="300" height="30">
+            <line x1="0" y1="15" x2="120" y2="15" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="3 5"/>
+            <polygon points="150,2 157,12 168,12 160,19 163,29 150,23 137,29 140,19 132,12 143,12" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+            <line x1="180" y1="15" x2="300" y2="15" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="3 5"/>
+          </svg>
+        </div>
+        <h2 class="section-title">أدعية وأذكار</h2>
+        <p class="section-sub">اضغط على البطاقة للحصول على دعاء جديد</p>
+      </div>
+
+      <div class="dua-grid" id="duaGrid"></div>
+
+      <button class="refresh-btn" id="refreshDua">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        <span>أدعية جديدة</span>
+      </button>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer id="footer">
+      <div class="footer-ornament">
+        <svg viewBox="0 0 400 20" width="360" height="20">
+          <line x1="0" y1="10" x2="160" y2="10" stroke="#D4AF37" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.5"/>
+          <path d="M190 2 C178 2, 172 8, 174 14 C176 18, 182 20, 188 19 C180 19, 177 15, 179 10 C181 5, 187 3, 193 5 C191 3, 190 2, 190 2Z" fill="#D4AF37" opacity="0.6"/>
+          <circle cx="196" cy="4" r="2" fill="#D4AF37" opacity="0.4"/>
+          <line x1="210" y1="10" x2="400" y2="10" stroke="#D4AF37" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.5"/>
+        </svg>
+      </div>
+      <p class="footer-text">عيد الأضحى المبارك — تقبَّل الله منا ومنكم</p>
+      <p class="footer-credit">Crafted with ✦ by <span>𝕶𝖆𝖗𝖊𝖊𝖒</span></p>
+    </footer>
+
+  </main><!-- /mainContent -->
+
+  <script src="script.js"></script>
+</body>
+</html>
